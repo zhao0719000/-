@@ -1,0 +1,1336 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>暑假计划 · 学习页</title>
+  <style>
+    :root {
+      --bg: #fff6ea;
+      --card: rgba(255, 255, 255, 0.86);
+      --card-border: #f1d5b3;
+      --text: #45352a;
+      --muted: #8a6d57;
+      --accent: #d9784b;
+      --accent-dark: #b95e35;
+      --complete: #dcefff;
+      --complete-border: #9bc7f0;
+      --danger: #fbe0ea;
+      --danger-border: #efb7ca;
+      --shadow: 0 18px 40px rgba(158, 99, 48, 0.16);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255, 213, 173, 0.8), transparent 28%),
+        radial-gradient(circle at top right, rgba(255, 236, 211, 0.9), transparent 25%),
+        linear-gradient(180deg, var(--bg), #fffdf9 65%, #fff7ef);
+    }
+
+    .app {
+      width: min(1180px, calc(100% - 32px));
+      margin: 24px auto 120px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(255, 248, 240, 0.8));
+      border: 1px solid rgba(217, 120, 75, 0.14);
+      box-shadow: var(--shadow);
+      border-radius: 32px;
+      padding: 22px 22px 26px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -36px -60px auto;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(217, 120, 75, 0.14), transparent 70%);
+      pointer-events: none;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--accent-dark);
+      font-weight: 700;
+      border-radius: 999px;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(185, 94, 53, 0.14);
+    }
+
+    .title-wrap {
+      flex: 1 1 360px;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(28px, 3vw, 40px);
+      letter-spacing: 0.02em;
+    }
+
+    .subtitle {
+      margin: 0 auto;
+      max-width: 760px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(185, 94, 53, 0.14);
+      background: rgba(255, 255, 255, 0.76);
+      color: var(--accent-dark);
+      font-weight: 700;
+      min-width: 92px;
+    }
+
+    .status-pill.is-complete {
+      background: var(--complete);
+      border-color: var(--complete-border);
+      color: #214c72;
+    }
+
+    .status-pill.is-rest {
+      background: var(--danger);
+      border-color: var(--danger-border);
+      color: #7a4c60;
+    }
+
+    .lesson-grid {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .lesson-body {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+      position: relative;
+      z-index: 1;
+    }
+
+    .lesson-main {
+      min-width: 0;
+    }
+
+    .lesson-main .lesson-grid {
+      margin-top: 0;
+    }
+
+    .term-link {
+      border: 0;
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .term-link:hover {
+      color: var(--accent-dark);
+      text-decoration: underline dotted;
+      text-underline-offset: 4px;
+    }
+
+    .term-link.is-active {
+      color: var(--accent-dark);
+      text-decoration: underline dotted;
+      text-underline-offset: 4px;
+    }
+
+    .annotation-box {
+      position: absolute;
+      left: var(--annotation-left, 50%);
+      top: var(--annotation-top, 50%);
+      width: min(240px, calc(100% - 28px));
+      max-width: 240px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(220, 239, 255, 0.85);
+      border: 1px solid var(--complete-border);
+      color: #214c72;
+      font-size: 15px;
+      line-height: 1.8;
+      text-align: left;
+      box-shadow: 0 8px 18px rgba(155, 199, 240, 0.14);
+      z-index: 2;
+      pointer-events: none;
+      transform: translate(-50%, calc(-100% - 12px));
+    }
+
+    .annotation-box strong {
+      margin-right: 4px;
+    }
+
+    .annotation-box[data-placement="bottom"] {
+      transform: translate(-50%, 12px);
+    }
+
+    .lesson-card {
+      position: relative;
+      min-height: 360px;
+      padding: 22px 20px;
+      border-radius: var(--radius);
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      box-shadow: 0 10px 30px rgba(164, 102, 51, 0.09);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .lesson-card.is-editable {
+      grid-column: 1 / -1;
+      justify-self: center;
+      width: min(100%, calc((100% - 18px) / 2));
+      min-height: 360px;
+      padding: 28px 20px 24px;
+    }
+
+    .editable-stack {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .lesson-card h2 {
+      margin: 0;
+      font-size: clamp(28px, 3vw, 38px);
+      letter-spacing: 0.04em;
+    }
+
+    .lesson-meta {
+      margin: 10px 0 18px;
+      font-size: 16px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .poem-lines,
+    .note-box {
+      max-width: 430px;
+      width: 100%;
+      line-height: 2;
+      font-size: 17px;
+    }
+
+    .poem-lines p,
+    .note-box p {
+      margin: 0;
+    }
+
+    .editable-area {
+      width: 100%;
+      max-width: 430px;
+      min-height: 180px;
+      margin-top: 0;
+      padding: 16px 16px;
+      border-radius: 18px;
+      border: 1px dashed rgba(185, 94, 53, 0.28);
+      background: rgba(255, 250, 245, 0.9);
+      color: var(--text);
+      font: inherit;
+      line-height: 1.9;
+      resize: vertical;
+      outline: none;
+      text-align: left;
+    }
+
+    .editable-area:focus {
+      border-color: rgba(217, 120, 75, 0.55);
+      box-shadow: 0 0 0 3px rgba(217, 120, 75, 0.12);
+    }
+
+    .note-box {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.9;
+    }
+
+    .rest-card {
+      min-height: 360px;
+      display: grid;
+      place-items: center;
+      padding: 22px;
+    }
+
+    .rest-card-inner {
+      text-align: center;
+      max-width: 420px;
+      padding: 30px 24px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.76);
+      border: 1px solid var(--danger-border);
+      color: #7a4c60;
+    }
+
+    .rest-card-inner h2 {
+      margin: 0 0 8px;
+      font-size: 30px;
+    }
+
+    .rest-card-inner p {
+      margin: 0;
+      line-height: 1.8;
+      color: #9b5e76;
+    }
+
+    .action-bar {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 28px;
+      width: min(360px, calc(100% - 32px));
+      display: flex;
+      justify-content: center;
+      z-index: 20;
+    }
+
+    .action-btn {
+      width: 100%;
+      border: 0;
+      border-radius: 18px;
+      padding: 16px 24px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      color: white;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      box-shadow: 0 12px 24px rgba(217, 120, 75, 0.26);
+      transition: transform 0.16s ease, opacity 0.16s ease;
+    }
+
+    .action-btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.96;
+    }
+
+    .action-btn.is-cancel {
+      background: linear-gradient(135deg, #8b6d5c, #6e5447);
+      box-shadow: 0 12px 24px rgba(110, 84, 71, 0.2);
+    }
+
+    .action-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.7;
+      transform: none;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(61, 40, 26, 0.34);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.18s ease, visibility 0.18s ease;
+      z-index: 30;
+    }
+
+    .modal-backdrop.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal {
+      width: min(420px, 100%);
+      background: #fffdfb;
+      border-radius: 24px;
+      border: 1px solid rgba(185, 94, 53, 0.14);
+      box-shadow: 0 24px 60px rgba(70, 39, 18, 0.22);
+      padding: 22px;
+      transform: translateY(8px) scale(0.98);
+      transition: transform 0.18s ease;
+    }
+
+    .modal-backdrop.show .modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-title {
+      margin: 0 0 10px;
+      font-size: 22px;
+    }
+
+    .modal-text {
+      margin: 0 0 18px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 14px;
+      padding: 10px 18px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn.secondary {
+      background: #f4e4d5;
+      color: var(--text);
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: white;
+      box-shadow: 0 10px 20px rgba(217, 120, 75, 0.26);
+    }
+
+    @media (max-width: 900px) {
+      .lesson-body {
+        grid-template-columns: 1fr;
+      }
+
+      .lesson-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app {
+        width: min(100% - 20px, 100%);
+        margin: 12px auto 120px;
+      }
+
+      .hero {
+        padding: 18px;
+        border-radius: 24px;
+      }
+
+      .lesson-card,
+      .rest-card {
+        min-height: 320px;
+        padding: 18px 14px;
+      }
+
+      .lesson-card h2 {
+        font-size: 26px;
+      }
+
+      .lesson-meta {
+        font-size: 15px;
+      }
+
+      .poem-lines,
+      .note-box {
+        font-size: 16px;
+      }
+
+      .annotation-box {
+        max-width: none;
+        width: min(220px, calc(100% - 20px));
+      }
+
+      .action-bar {
+        width: min(100% - 20px, 360px);
+        bottom: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <div class="topbar">
+        <a class="back-link" href="index.html">返回日历</a>
+        <div class="title-wrap">
+          <h1 id="pageTitle">学习页</h1>
+          <p class="subtitle" id="pageSubtitle">点击底部按钮完成或取消今日任务。</p>
+        </div>
+        <div class="status-pill" id="statusPill">未完成</div>
+      </div>
+
+      <div id="contentArea"></div>
+    </section>
+  </main>
+
+  <div class="action-bar">
+    <button class="action-btn" id="actionBtn" type="button">完成</button>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal">
+      <h2 class="modal-title" id="modalTitle">提示</h2>
+      <p class="modal-text" id="modalText">内容</p>
+      <div class="modal-actions">
+        <button class="btn secondary" id="modalCancel" type="button">取消</button>
+        <button class="btn primary" id="modalConfirm" type="button">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "backing-plan-complete-days";
+    const year = new Date().getFullYear();
+    const fallbackDateKey = `${year}-07-01`;
+    const params = new URLSearchParams(window.location.search);
+    const dateKey = params.get("date") || fallbackDateKey;
+    const [dateYear, monthPart, dayPart] = dateKey.split("-").map(Number);
+    const monthIndex = monthPart ? monthPart - 1 : 6;
+    const dayNum = dayPart || 1;
+
+    const contentArea = document.getElementById("contentArea");
+    const pageTitle = document.getElementById("pageTitle");
+    const pageSubtitle = document.getElementById("pageSubtitle");
+    const statusPill = document.getElementById("statusPill");
+    const actionBtn = document.getElementById("actionBtn");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalText = document.getElementById("modalText");
+    const modalCancel = document.getElementById("modalCancel");
+    const modalConfirm = document.getElementById("modalConfirm");
+
+    const weekday = new Date(dateYear, monthIndex, dayNum).getDay();
+    const isRestDay = weekday === 0 || weekday === 6;
+
+    let completeSet = loadState();
+    normalizeStoredState();
+    let activeGlossaryCardIndex = -1;
+    let activeGlossaryTerm = "";
+    let activeGlossaryDefinition = "";
+    let activeGlossaryLeft = 0;
+    let activeGlossaryTop = 0;
+    let activeGlossaryPlacement = "top";
+
+    const SAMPLE_KEY = `${year}-07-01`;
+    const SAMPLE_KEY_2 = `${year}-07-02`;
+    const SAMPLE_KEY_3 = `${year}-07-03`;
+    const SAMPLE_KEY_6 = `${year}-07-06`;
+    const SAMPLE_KEY_7 = `${year}-07-07`;
+    const SAMPLE_KEY_8 = `${year}-07-08`;
+    const SAMPLE_KEY_9 = `${year}-07-09`;
+    const SAMPLE_KEY_10 = `${year}-07-10`;
+    const SAMPLE_KEY_13 = `${year}-07-13`;
+    const LESSONS = {
+      [SAMPLE_KEY]: {
+        title: "7月1日",
+        subtitle: "学习内容",
+        cards: [
+          {
+            title: "野望",
+            meta: "唐・王绩",
+            glossary: [
+              {
+                term: "东皋",
+                definition: "诗人隐居之地，点明地点，暗含归隐之意。"
+              },
+              {
+                term: "薄暮",
+                definition: "傍晚，黄昏。营造萧瑟、冷清的氛围，奠定孤寂基调。"
+              },
+              {
+                term: "望",
+                definition: "眺望，引出下文景物描写。"
+              },
+              {
+                term: "徙倚",
+                definition: "徘徊不定。写出诗人内心彷徨、孤独无依。"
+              },
+              {
+                term: "欲何依",
+                definition: "不知归向何处。直抒胸臆，表达茫然、失落、无所寄托。"
+              },
+              {
+                term: "树树",
+                definition: "层层树林，写出秋景之广。"
+              },
+              {
+                term: "皆",
+                definition: "全、都。强调秋色无处不在，渲染萧瑟之感。"
+              },
+              {
+                term: "秋色",
+                definition: "秋天萧瑟、枯黄的景色，烘托冷清心境。"
+              },
+              {
+                term: "山山",
+                definition: "连绵群山，视野开阔，更显空旷。"
+              },
+              {
+                term: "唯",
+                definition: "只，仅仅。突出夕阳余晖笼罩的苍茫、寂静。"
+              },
+              {
+                term: "落晖",
+                definition: "夕阳余晖。以落日之景衬孤寂之情，情景交融。"
+              },
+              {
+                term: "牧人",
+                definition: "放牧之人，写田园生活景象。"
+              },
+              {
+                term: "驱犊",
+                definition: "驱赶牛群。动态描写，显生活气息。"
+              },
+              {
+                term: "返",
+                definition: "归家。表现农人各有所归，温馨安稳。"
+              },
+              {
+                term: "猎马",
+                definition: "猎人的马。"
+              },
+              {
+                term: "带禽",
+                definition: "带着猎物。"
+              },
+              {
+                term: "归",
+                definition: "归来。"
+              },
+              {
+                term: "相顾",
+                definition: "互相看，对视。"
+              },
+              {
+                term: "无相识",
+                definition: "没有认识的人。直接点出孤独、没有知己。"
+              },
+              {
+                term: "长歌",
+                definition: "放声高歌。排遣内心苦闷。"
+              },
+              {
+                term: "怀",
+                definition: "追怀、向往。"
+              },
+              {
+                term: "采薇",
+                definition: "用伯夷、叔齐隐居采薇的典故，表达隐居避世、不与世俗同流合污的志向，也抒发孤独抑郁、知音难觅的愁绪。"
+              }
+            ],
+            lines: [
+              "东皋薄暮望，徙倚欲何依。",
+              "树树皆秋色，山山唯落晖。",
+              "牧人驱犊返，猎马带禽归。",
+              "相顾无相识，长歌怀采薇。"
+            ]
+          },
+          {
+            title: "黄鹤楼",
+            meta: "唐・崔颢",
+            glossary: [
+              {
+                term: "昔人",
+                definition: "传说中骑鹤成仙的古人，点明黄鹤楼的神话传说。"
+              },
+              {
+                term: "已",
+                definition: "已经，强调往事已成过去。"
+              },
+              {
+                term: "乘",
+                definition: "骑、坐。"
+              },
+              {
+                term: "黄鹤",
+                definition: "传说中的仙禽，增添神秘、空灵色彩。"
+              },
+              {
+                term: "去",
+                definition: "离开、远去。"
+              },
+              {
+                term: "此地",
+                definition: "这里，指黄鹤楼。"
+              },
+              {
+                term: "空余",
+                definition: "空：只、仅仅，突出人去楼空的寂寥。余：剩下、只留下。"
+              },
+              {
+                term: "黄鹤楼",
+                definition: "登临之地，点题，奠定怀古伤今基调。"
+              },
+              {
+                term: "一去",
+                definition: "一旦离去。"
+              },
+              {
+                term: "不复返",
+                definition: "再也没有回来，强化物是人非。"
+              },
+              {
+                term: "千载",
+                definition: "千年，极言时间漫长。"
+              },
+              {
+                term: "空悠悠",
+                definition: "空：徒然、白白地，写出白云悠悠却无人共赏的空寂。悠悠：飘荡、悠闲、久远的样子，既写白云，也写时间漫长。"
+              },
+              {
+                term: "悠悠",
+                definition: "飘荡、悠闲、久远的样子，既写白云，也写时间漫长。"
+              },
+              {
+                term: "晴川",
+                definition: "晴日下的江面、平川。"
+              },
+              {
+                term: "历历",
+                definition: "清楚分明、清晰可见，写出树木排列整齐、清晰在望。"
+              },
+              {
+                term: "汉阳",
+                definition: "地名，与黄鹤楼隔江相望。"
+              },
+              {
+                term: "树",
+                definition: "树木。"
+              },
+              {
+                term: "芳草",
+                definition: "青草。"
+              },
+              {
+                term: "萋萋",
+                definition: "草木茂盛的样子，描绘生机盎然之景。"
+              },
+              {
+                term: "鹦鹉洲",
+                definition: "江中洲名，写景地点。"
+              },
+              {
+                term: "日暮",
+                definition: "黄昏、傍晚，渲染凄凉、迷茫氛围。"
+              },
+              {
+                term: "乡关",
+                definition: "故乡、家乡。"
+              },
+              {
+                term: "何处是",
+                definition: "在哪里，以设问强化思乡之切。"
+              },
+              {
+                term: "烟波",
+                definition: "雾气笼罩的江面，迷蒙苍茫。"
+              },
+              {
+                term: "江上",
+                definition: "江面上。"
+              },
+              {
+                term: "使",
+                definition: "令、让。"
+              },
+              {
+                term: "人",
+                definition: "诗人自己。"
+              },
+              {
+                term: "愁",
+                definition: "忧愁、愁闷，直抒胸臆，点明全诗主旨。"
+              }
+            ],
+            lines: [
+              "昔人已乘黄鹤去，此地空余黄鹤楼。",
+              "黄鹤一去不复返，白云千载空悠悠。",
+              "晴川历历汉阳树，芳草萋萋鹦鹉洲。",
+              "日暮乡关何处是？烟波江上使人愁。"
+            ]
+          },
+          {
+            title: "错字合集",
+            meta: "",
+            editable: true,
+            placeholder: "请在这里填写当天的错字内容……",
+            contentKey: `${SAMPLE_KEY}-correction`
+          }
+        ]
+      },
+      [SAMPLE_KEY_2]: {
+        title: "7月2日",
+        subtitle: "学习内容",
+        cards: [
+          {
+            title: "使至塞上",
+            meta: "唐・王维",
+            lines: [
+              "单车欲问边，属国过居延。",
+              "征蓬出汉塞，归雁入胡天。",
+              "大漠孤烟直，长河落日圆。",
+              "萧关逢候骑，都护在燕然。"
+            ]
+          },
+          {
+            title: "渡荆门送别",
+            meta: "唐・李白",
+            lines: [
+              "渡远荆门外，来从楚国游。",
+              "山随平野尽，江入大荒流。",
+              "月下飞天镜，云生结海楼。",
+              "仍怜故乡水，万里送行舟。"
+            ]
+          }
+        ]
+      },
+      [SAMPLE_KEY_3]: {
+        title: "7月3日",
+        subtitle: "学习内容",
+        cards: [
+          {
+            title: "钱塘湖春行",
+            meta: "唐・白居易",
+            lines: [
+              "孤山寺北贾亭西，水面初平云脚低。",
+              "几处早莺争暖树，谁家新燕啄春泥。",
+              "乱花渐欲迷人眼，浅草才能没马蹄。",
+              "最爱湖东行不足，绿杨阴里白沙堤。"
+            ]
+          },
+          {
+            title: "饮酒（其五）",
+            meta: "东晋・陶渊明",
+            lines: [
+              "结庐在人境，而无车马喧。",
+              "问君何能尔？心远地自偏。",
+              "采菊东篱下，悠然见南山。",
+              "山气日夕佳，飞鸟相与还。",
+              "此中有真意，欲辨已忘言。"
+            ]
+          }
+        ]
+      },
+      [SAMPLE_KEY_6]: {
+        title: "7月6日",
+        subtitle: "学习内容",
+        cards: [
+          {
+            title: "春望",
+            meta: "唐・杜甫",
+            lines: [
+              "国破山河在，城春草木深。",
+              "感时花溅泪，恨别鸟惊心。",
+              "烽火连三月，家书抵万金。",
+              "白头搔更短，浑欲不胜簪。"
+            ]
+          },
+          {
+            title: "雁门太守行",
+            meta: "唐・李贺",
+            lines: [
+              "黑云压城城欲摧，甲光向日金鳞开。",
+              "角声满天秋色里，塞上燕脂凝夜紫。",
+              "半卷红旗临易水，霜重鼓寒声不起。",
+              "报君黄金台上意，提携玉龙为君死。"
+            ]
+          }
+        ]
+      },
+      [SAMPLE_KEY_7]: {
+        title: "7月7日",
+        subtitle: "学习内容",
+        cards: [
+          {
+            title: "赤壁",
+            meta: "唐・杜牧",
+            lines: [
+              "折戟沉沙铁未销，自将磨洗认前朝。",
+              "东风不与周郎便，铜雀春深锁二乔。"
+            ]
+          },
+          {
+            title: "渔家傲",
+            meta: "宋・李清照",
+            lines: [
+              "天接云涛连晓雾，星河欲转千帆舞。仿佛梦魂归帝所。闻天语，殷勤问我归何处。",
+              "我报路长嗟日暮，学诗谩有惊人句。九万里风鹏正举。风休住，蓬舟吹取三山去！"
+            ]
+          }
+        ]
+      },
+      [SAMPLE_KEY_8]: {
+        title: "7月8日",
+        subtitle: "学习内容",
+        cards: [
+          {
+            title: "庭中有奇树",
+            meta: "《古诗十九首》",
+            lines: [
+              "庭中有奇树，绿叶发华滋。",
+              "攀条折其荣，将以遗所思。",
+              "馨香盈怀袖，路远莫致之。",
+              "此物何足贵？但感别经时。"
+            ]
+          },
+          {
+            title: "龟虽寿",
+            meta: "汉・曹操",
+            lines: [
+              "神龟虽寿，犹有竟时。",
+              "腾蛇乘雾，终为土灰。",
+              "老骥伏枥，志在千里；",
+              "烈士暮年，壮心不已。",
+              "盈缩之期，不但在天；",
+              "养怡之福，可得永年。",
+              "幸甚至哉，歌以咏志。"
+            ]
+          }
+        ]
+      },
+      [SAMPLE_KEY_9]: {
+        title: "7月9日",
+        subtitle: "学习内容",
+        cards: [
+          {
+            title: "赠从弟（其二）",
+            meta: "汉・刘桢",
+            lines: [
+              "亭亭山上松，瑟瑟谷中风。",
+              "风声一何盛，松枝一何劲！",
+              "冰霜正惨凄，终岁常端正。",
+              "岂不罹凝寒？松柏有本性。"
+            ]
+          },
+          {
+            title: "梁甫行",
+            meta: "汉・曹植",
+            lines: [
+              "八方各异气，千里殊风雨。",
+              "剧哉边海民，寄身于草野。",
+              "妻子象禽兽，行止依林阻。",
+              "柴门何萧条，狐兔翔我宇。"
+            ]
+          }
+        ]
+      },
+      [SAMPLE_KEY_10]: {
+        title: "7月10日",
+        subtitle: "格式居中，左右两块内容并排显示。",
+        cards: [
+          {
+            title: "浣溪沙",
+            meta: "宋・晏殊",
+            lines: [
+              "一曲新词酒一杯，去年天气旧亭台。夕阳西下几时回？",
+              "无可奈何花落去，似曾相识燕归来。小园香径独徘徊。"
+            ]
+          },
+          {
+            title: "采桑子",
+            meta: "宋・欧阳修",
+            lines: [
+              "轻舟短棹西湖好，绿水逶迤。芳草长堤，隐隐笙歌处处随。",
+              "无风水面琉璃滑，不觉船移。微动涟漪，惊起沙禽掠岸飞。"
+            ]
+          }
+        ]
+      },
+      [SAMPLE_KEY_13]: {
+        title: "7月13日",
+        subtitle: "格式居中，左右两块内容并排显示。",
+        cards: [
+          {
+            title: "相见欢",
+            meta: "宋・朱敦儒",
+            lines: [
+              "金陵城上西楼，倚清秋。万里夕阳垂地大江流。",
+              "中原乱，簪缨散，几时收？试倩悲风吹泪过扬州。"
+            ]
+          },
+          {
+            title: "如梦令",
+            meta: "宋・李清照",
+            lines: [
+              "常记溪亭日暮，沉醉不知归路。",
+              "兴尽晚回舟，误入藕花深处。",
+              "争渡，争渡，惊起一滩鸥鹭。"
+            ]
+          }
+        ]
+      }
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return new Set();
+        const parsed = JSON.parse(raw);
+        return new Set(Array.isArray(parsed) ? parsed : []);
+      } catch {
+        return new Set();
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...completeSet]));
+    }
+
+    function loadTextState(key) {
+      try {
+        return localStorage.getItem(key) || "";
+      } catch {
+        return "";
+      }
+    }
+
+    function saveTextState(key, value) {
+      try {
+        localStorage.setItem(key, value);
+      } catch {
+        // Ignore storage failures and keep the page usable.
+      }
+    }
+
+    function escapeHtml(text) {
+      return String(text)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+    }
+
+    function escapeRegExp(text) {
+      return String(text).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function renderLineWithTerms(line, terms, cardIndex) {
+      if (!terms.length) return escapeHtml(line);
+
+      const sortedTerms = [...terms].sort((a, b) => b.term.length - a.term.length);
+      let rendered = "";
+      let cursor = 0;
+
+      while (cursor < line.length) {
+        let matchedEntry = null;
+
+        for (const entry of sortedTerms) {
+          if (entry.term && line.startsWith(entry.term, cursor)) {
+            matchedEntry = entry;
+            break;
+          }
+        }
+
+        if (matchedEntry) {
+          rendered += `<button type="button" class="term-link${activeGlossaryCardIndex === cardIndex && activeGlossaryTerm === matchedEntry.term ? " is-active" : ""}" data-card-index="${cardIndex}" data-term="${escapeHtml(matchedEntry.term)}" data-definition="${escapeHtml(matchedEntry.definition)}">${escapeHtml(matchedEntry.term)}</button>`;
+          cursor += matchedEntry.term.length;
+          continue;
+        }
+
+        rendered += escapeHtml(line[cursor]);
+        cursor += 1;
+      }
+
+      return rendered;
+    }
+
+    function setGlossarySelection(cardIndex, term, definition, termElement) {
+      activeGlossaryCardIndex = cardIndex;
+      activeGlossaryTerm = term || "";
+      activeGlossaryDefinition = definition || "";
+      activeGlossaryLeft = 0;
+      activeGlossaryTop = 0;
+      activeGlossaryPlacement = "top";
+
+      if (termElement) {
+        const cardElement = termElement.closest(".lesson-card");
+        if (cardElement) {
+          const cardRect = cardElement.getBoundingClientRect();
+          const termRect = termElement.getBoundingClientRect();
+          const centeredLeft = termRect.left - cardRect.left + termRect.width / 2;
+          const aboveSpace = termRect.top - cardRect.top;
+          const belowSpace = cardRect.bottom - termRect.bottom;
+
+          activeGlossaryLeft = Math.max(18, Math.min(cardRect.width - 18, centeredLeft));
+          activeGlossaryPlacement = aboveSpace > 140 || aboveSpace > belowSpace ? "top" : "bottom";
+          activeGlossaryTop = activeGlossaryPlacement === "top"
+            ? Math.max(16, termRect.top - cardRect.top)
+            : Math.min(cardRect.height - 16, termRect.bottom - cardRect.top);
+        }
+      }
+
+      renderLesson();
+    }
+
+    function clearGlossarySelection() {
+      if (activeGlossaryCardIndex === -1 && !activeGlossaryTerm) return;
+      activeGlossaryCardIndex = -1;
+      activeGlossaryTerm = "";
+      activeGlossaryDefinition = "";
+      activeGlossaryLeft = 0;
+      activeGlossaryTop = 0;
+      activeGlossaryPlacement = "top";
+      renderLesson();
+    }
+
+    function normalizeStoredState() {
+      const sanitized = new Set();
+      completeSet.forEach((key) => {
+        const [y, m, d] = key.split("-").map(Number);
+        if (!y || !m || !d) return;
+        if (y === year && m >= 7 && m <= 8 && isRestDayDate(y, m - 1, d)) return;
+        sanitized.add(key);
+      });
+      if (sanitized.size !== completeSet.size) {
+        completeSet = sanitized;
+        saveState();
+      }
+    }
+
+    function isRestDayDate(yearNum, monthIdx, day) {
+      const value = new Date(yearNum, monthIdx, day).getDay();
+      return value === 0 || value === 6;
+    }
+
+    function formatDateLabel(yearNum, monthIdx, day) {
+      return `${yearNum}年${monthIdx + 1}月${day}日`;
+    }
+
+    function getLesson(key) {
+      if (LESSONS[key]) return LESSONS[key];
+
+      const [y, m, d] = key.split("-").map(Number);
+      return {
+        title: `${m}月${d}日`,
+        subtitle: "内容可继续按同样格式补充。",
+        cards: [
+          {
+            title: "学习内容 A",
+            meta: "待补充",
+            lines: [
+              "这里可以放当天第一首古诗的标题与正文。",
+              "你后面只要按同样结构继续补充即可。"
+            ]
+          },
+          {
+            title: "学习内容 B",
+            meta: "待补充",
+            lines: [
+              "这里可以放当天第二首古诗的标题与正文。",
+              "如果当天有文言文，也可以在这里扩展成第三块。"
+            ]
+          }
+        ]
+      };
+    }
+
+    function openModal({ title, text, action }) {
+      modalTitle.textContent = title;
+      modalText.textContent = text;
+      modalBackdrop.classList.add("show");
+      modalBackdrop.setAttribute("aria-hidden", "false");
+      modalConfirm.dataset.action = action;
+      modalConfirm.focus();
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove("show");
+      modalBackdrop.setAttribute("aria-hidden", "true");
+      delete modalConfirm.dataset.action;
+    }
+
+    function renderRestDay() {
+      pageTitle.textContent = `${formatDateLabel(dateYear, monthIndex, dayNum)} 休息日`;
+      pageSubtitle.textContent = "今天是休息日，先好好放松一下。";
+      statusPill.textContent = "休息日";
+      statusPill.className = "status-pill is-rest";
+      actionBtn.parentElement.style.display = "none";
+      actionBtn.style.display = "none";
+
+      contentArea.innerHTML = `
+        <section class="rest-card">
+          <div class="rest-card-inner">
+            <h2>休息日</h2>
+            <p>今天是周末，不需要进入学习任务页，也不能标记完成。</p>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderLesson() {
+      const lesson = getLesson(dateKey);
+      const completed = completeSet.has(dateKey);
+
+      pageTitle.textContent = `${lesson.title}`;
+      pageSubtitle.textContent = lesson.subtitle;
+      statusPill.textContent = completed ? "已完成" : "未完成";
+      statusPill.className = `status-pill${completed ? " is-complete" : ""}`;
+      actionBtn.parentElement.style.display = "flex";
+      actionBtn.style.display = "block";
+      actionBtn.textContent = completed ? "取消" : "完成";
+      actionBtn.className = `action-btn${completed ? " is-cancel" : ""}`;
+
+      contentArea.innerHTML = `
+        <div class="lesson-body">
+          <div class="lesson-main">
+            <div class="lesson-grid">
+              ${lesson.cards.map((card, cardIndex) => {
+                if (card.editable) {
+                  return `
+                <article class="lesson-card is-editable">
+                  <div class="editable-stack">
+                    <h2>${card.title}</h2>
+                    ${card.meta ? `<div class="lesson-meta">${card.meta}</div>` : ""}
+                    <textarea class="editable-area" data-content-key="${escapeHtml(card.contentKey)}" placeholder="${escapeHtml(card.placeholder)}">${escapeHtml(loadTextState(card.contentKey))}</textarea>
+                  </div>
+                </article>`;
+                }
+
+                const hasActiveGlossary = Boolean(card.glossary && cardIndex === activeGlossaryCardIndex && activeGlossaryTerm);
+                const poemMarkup = `<div class="poem-lines">
+                  ${card.lines.map((line) => `<p>${renderLineWithTerms(line, card.glossary || [], cardIndex)}</p>`).join("")}
+                </div>`;
+
+                return `
+                <article class="lesson-card${hasActiveGlossary ? " is-annotated" : ""}">
+                  <h2>${card.title}</h2>
+                  ${card.meta ? `<div class="lesson-meta">${card.meta}</div>` : ""}
+                  ${
+                    hasActiveGlossary
+                      ? `${poemMarkup}
+                        <div class="annotation-box" data-placement="${activeGlossaryPlacement}" style="--annotation-left:${activeGlossaryLeft}px; --annotation-top:${activeGlossaryTop}px;"><strong>${escapeHtml(activeGlossaryTerm)}</strong>：${escapeHtml(activeGlossaryDefinition)}</div>`
+                      : poemMarkup
+                  }
+                </article>`;
+              }).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+
+      contentArea.querySelectorAll(".editable-area").forEach((area) => {
+        area.addEventListener("input", () => {
+          saveTextState(area.dataset.contentKey, area.value);
+        });
+      });
+
+      contentArea.querySelectorAll(".term-link").forEach((termButton) => {
+        termButton.addEventListener("click", (event) => {
+          event.stopPropagation();
+          setGlossarySelection(Number(termButton.dataset.cardIndex), termButton.dataset.term, termButton.dataset.definition, termButton);
+        });
+      });
+    }
+
+    function refreshActionButton() {
+      const completed = completeSet.has(dateKey);
+      statusPill.textContent = completed ? "已完成" : "未完成";
+      statusPill.className = `status-pill${completed ? " is-complete" : ""}`;
+      actionBtn.textContent = completed ? "取消" : "完成";
+      actionBtn.className = `action-btn${completed ? " is-cancel" : ""}`;
+    }
+
+    function handleConfirm() {
+      const action = modalConfirm.dataset.action;
+      if (action === "complete") {
+        completeSet.add(dateKey);
+        saveState();
+        refreshActionButton();
+      }
+
+      if (action === "cancel") {
+        completeSet.delete(dateKey);
+        saveState();
+        window.location.href = "index.html";
+        return;
+      }
+
+      closeModal();
+    }
+
+    if (isRestDay) {
+      renderRestDay();
+    } else {
+      renderLesson();
+    }
+
+    actionBtn.addEventListener("click", () => {
+      if (isRestDay) return;
+
+      const completed = completeSet.has(dateKey);
+      if (completed) {
+        openModal({
+          title: "取消完成",
+          text: "是否确定取消？如果确定，当前日期的淡蓝色标记会恢复成原本颜色。",
+          action: "cancel"
+        });
+      } else {
+        openModal({
+          title: "确认完成",
+          text: "今日任务完成了吗？点击确定后，这一天会标记为已完成。",
+          action: "complete"
+        });
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      if (event.target.closest(".term-link")) return;
+      if (event.target.closest(".modal")) return;
+      clearGlossarySelection();
+    });
+
+    modalCancel.addEventListener("click", closeModal);
+    modalConfirm.addEventListener("click", handleConfirm);
+    modalBackdrop.addEventListener("click", (event) => {
+      if (event.target === modalBackdrop) closeModal();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && modalBackdrop.classList.contains("show")) closeModal();
+      if (event.key === "Enter" && modalBackdrop.classList.contains("show")) handleConfirm();
+    });
+  </script>
+</body>
+</html>
